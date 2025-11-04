@@ -1,0 +1,624 @@
+/* ========================================
+   RACING LANDING PAGE STYLES
+======================================== */
+
+.landing-racing {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  overflow-x: hidden;
+}
+
+/* ========================================
+   HERO SECTION - Full Screen
+======================================== */
+.hero-racing-full {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Background Image Carousel */
+.hero-bg-carousel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  filter: grayscale(30%) brightness(0.5);
+}
+
+.hero-bg-image.active {
+  opacity: 1;
+  animation: zoomPulse 3s ease-in-out;
+}
+
+@keyframes zoomPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.7) 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.95) 100%);
+  z-index: 1;
+}
+
+/* Hero Content */
+.hero-content-racing {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 1400px;
+  padding: 2rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: rgba(167, 255, 0, 0.1);
+  border: 2px solid var(--racing-lime);
+  margin-bottom: 2rem;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.badge-text {
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--racing-lime);
+}
+
+.hero-title-racing {
+  font-size: clamp(4rem, 15vw, 12rem);
+  line-height: 0.85;
+  margin-bottom: 1.5rem;
+  text-shadow: 
+    0 0 40px var(--glow-lime),
+    0 0 80px var(--glow-lime),
+    4px 4px 0 rgba(0, 0, 0, 0.8);
+}
+
+.hero-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-tagline p {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--text-primary);
+}
+
+.racing-line-short {
+  width: 60px;
+  height: 2px;
+  background: var(--racing-lime);
+  box-shadow: 0 0 10px var(--glow-lime);
+}
+
+.hero-subtitle-racing {
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+}
+
+.hero-cta-racing {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+
+.btn-large {
+  padding: 1.8rem 4rem;
+  font-size: 1.5rem;
+}
+
+/* Hero Stats Bar */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem;
+  background: rgba(17, 17, 17, 0.8);
+  border: 2px solid rgba(167, 255, 0, 0.2);
+  backdrop-filter: blur(10px);
+  clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+.stat-divider {
+  width: 2px;
+  height: 50px;
+  background: var(--racing-lime);
+  box-shadow: 0 0 10px var(--glow-lime);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
+
+.scroll-line {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--racing-lime), transparent);
+}
+
+.scroll-indicator span {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--racing-lime);
+  font-weight: 900;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ========================================
+   SECTIONS
+======================================== */
+.section-racing {
+  padding: 8rem 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: var(--text-secondary);
+  margin-top: 1rem;
+  letter-spacing: 3px;
+}
+
+/* ========================================
+   FEATURES SECTION
+======================================== */
+.features-section {
+  background: 
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+}
+
+.feature-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--racing-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.feature-card:hover .feature-accent {
+  transform: scaleX(1);
+}
+
+.feature-card:hover {
+  border-color: var(--racing-lime);
+  box-shadow: 0 0 40px var(--glow-lime);
+}
+
+.feature-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  filter: grayscale(100%);
+  transition: filter 0.4s ease;
+}
+
+.feature-card:hover .feature-icon {
+  filter: grayscale(0%);
+}
+
+.feature-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.feature-desc {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ========================================
+   MEMBERSHIP SECTION
+======================================== */
+.membership-section {
+  background: var(--bg-primary);
+}
+
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.membership-card {
+  background: var(--bg-card);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  border: 3px solid rgba(167, 255, 0, 0.2);
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  transition: all 0.4s ease;
+}
+
+.membership-card.popular {
+  border-color: var(--racing-lime);
+  box-shadow: 0 0 40px var(--glow-lime);
+  transform: scale(1.05);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--racing-lime);
+  color: var(--bg-primary);
+  padding: 0.5rem 2rem;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+
+.membership-name {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 3px;
+}
+
+.membership-price {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 2rem;
+  color: var(--racing-lime);
+}
+
+.price-currency {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-right: 0.5rem;
+}
+
+.price-amount {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 20px var(--glow-lime);
+}
+
+.price-period {
+  font-size: 1.5rem;
+  font-weight: 900;
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.membership-features {
+  list-style: none;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.membership-features li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feature-check {
+  color: var(--racing-lime);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* ========================================
+   TESTIMONIALS SECTION
+======================================== */
+.testimonials-section {
+  background: 
+    linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial-card {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-left: 4px solid var(--racing-lime);
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 0 30px var(--glow-lime);
+}
+
+.testimonial-rating {
+  color: var(--racing-lime);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.testimonial-quote {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonial-author {
+  border-top: 1px solid rgba(167, 255, 0, 0.2);
+  padding-top: 1rem;
+}
+
+.author-name {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--racing-lime);
+  margin-bottom: 0.25rem;
+}
+
+.author-role {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   CTA SECTION
+======================================== */
+.cta-section {
+  background: 
+    radial-gradient(circle at center, rgba(167, 255, 0, 0.1) 0%, transparent 70%),
+    var(--bg-primary);
+  padding: 10rem 0;
+}
+
+.cta-content {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+
+.cta-subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  letter-spacing: 2px;
+}
+
+.cta-note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+.footer-racing {
+  background: var(--bg-secondary);
+  padding: 4rem 0 2rem;
+  border-top: 2px solid var(--racing-lime);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.footer-title {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: var(--racing-lime);
+  transform: translateX(5px);
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-link {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 2px solid rgba(167, 255, 0, 0.2);
+  font-weight: 900;
+  transition: all 0.3s ease;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.social-link:hover {
+  background: var(--racing-lime);
+  color: var(--bg-primary);
+  border-color: var(--racing-lime);
+  box-shadow: 0 0 20px var(--glow-lime);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.footer-bottom p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-top: 1rem;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+  .hero-stats {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem;
+  }
+
+  .stat-divider {
+    width: 50px;
+    height: 2px;
+  }
+
+  .hero-cta-racing {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .section-racing {
+    padding: 4rem 0;
+  }
+
+  .features-grid,
+  .membership-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-card.popular {
+    transform: scale(1);
+  }
+}

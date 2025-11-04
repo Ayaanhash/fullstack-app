@@ -1,0 +1,286 @@
+.class-booking {
+  padding: 2rem;
+  margin-top: 70px;
+}
+
+.calendar-card .card-body {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.custom-calendar {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.custom-calendar .react-calendar__tile {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 2px;
+  color: var(--color-text-primary);
+  transition: all 0.2s;
+}
+
+.custom-calendar .react-calendar__tile:hover {
+  background: rgba(0, 212, 255, 0.2);
+}
+
+.custom-calendar .react-calendar__tile--active {
+  background: var(--color-blue) !important;
+  color: white;
+}
+
+.custom-calendar .react-calendar__tile--now {
+  background: rgba(255, 51, 102, 0.2);
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.filter-stats {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.booking-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.booking-stat {
+  text-align: center;
+}
+
+.booking-stat h4 {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.booking-stat p {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.class-list {
+  margin-top: 2rem;
+}
+
+.class-list h2 {
+  margin-bottom: 1.5rem;
+}
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.class-card {
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.class-card:hover {
+  transform: translateY(-5px);
+}
+
+.class-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.class-overlay {
+  position: relative;
+  margin-top: -40px;
+  padding: 0 1rem;
+  z-index: 1;
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.difficulty-beginner {
+  background: rgba(76, 175, 80, 0.9);
+  color: white;
+}
+
+.difficulty-intermediate {
+  background: rgba(255, 152, 0, 0.9);
+  color: white;
+}
+
+.difficulty-advanced {
+  background: rgba(244, 67, 54, 0.9);
+  color: white;
+}
+
+.class-trainer {
+  color: var(--color-blue);
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+.class-description {
+  opacity: 0.7;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.class-details {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+}
+
+.class-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.schedule-day {
+  font-weight: 600;
+}
+
+.schedule-time {
+  color: var(--color-blue);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s;
+}
+
+.modal {
+  background: var(--color-bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideIn 0.3s;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-close:hover {
+  color: var(--color-red);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-body h4 {
+  margin-top: 0;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .class-booking {
+    padding: 1rem;
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .class-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,619 @@
+/* ========================================
+   RACING THEME - High-Energy Gym UI
+   Inspired by Performance Racing Aesthetics
+======================================== */
+
+/* Import Bold Racing Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:wght@700;900&family=Oswald:wght@700&display=swap');
+
+:root {
+  /* PRIMARY RACING COLORS */
+  --racing-lime: #A7FF00;
+  --racing-yellow: #FFE500;
+  --racing-orange: #FF6B00;
+  --racing-white: #FFFFFF;
+  
+  /* BACKGROUND - Pure Black Base */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-card: #111111;
+  --bg-elevated: #1a1a1a;
+  --bg-overlay: rgba(0, 0, 0, 0.9);
+  
+  /* TEXT COLORS */
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --text-dark: #000000;
+  
+  /* NEON GLOW EFFECTS */
+  --glow-lime: rgba(167, 255, 0, 0.6);
+  --glow-yellow: rgba(255, 229, 0, 0.6);
+  --glow-white: rgba(255, 255, 255, 0.4);
+  
+  /* RACING SHADOWS */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.95);
+  --shadow-glow: 0 0 20px var(--glow-lime);
+  --shadow-glow-intense: 0 0 40px var(--glow-lime), 0 0 80px var(--glow-lime);
+  
+  /* SPACING - Aggressive Scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 5rem;
+  --spacing-xxl: 8rem;
+  
+  /* SHARP ANGLES - Minimal Rounding */
+  --radius-sharp: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  
+  /* MOTION - Fast & Snappy */
+  --motion-fast: 0.15s;
+  --motion-normal: 0.3s;
+  --motion-slow: 0.6s;
+  
+  /* RACING STRIPE ANGLE */
+  --stripe-angle: -3deg;
+}
+
+/* ========================================
+   RACING BASE RESET
+======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.4;
+  overflow-x: hidden;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+/* Custom Racing Cursor */
+body * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="6" fill="%23A7FF00" opacity="0.6"/><circle cx="10" cy="10" r="2" fill="%23FFFFFF"/></svg>') 10 10, auto;
+}
+
+button, a, input, select {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="12" cy="12" r="8" fill="%23A7FF00"/><circle cx="12" cy="12" r="3" fill="%23000000"/></svg>') 12 12, pointer !important;
+}
+
+/* ========================================
+   RACING TYPOGRAPHY
+======================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-weight: 900;
+  line-height: 0.85;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(4rem, 15vw, 12rem);
+  letter-spacing: 6px;
+  text-shadow: 0 0 30px var(--glow-lime);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 10vw, 7rem);
+  letter-spacing: 4px;
+}
+
+h3 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: 3px;
+}
+
+h4 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: 2px;
+}
+
+h5 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+h6 {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* Racing Accent Text */
+.racing-text {
+  color: var(--racing-lime);
+  text-shadow: 0 0 20px var(--glow-lime);
+  font-weight: 900;
+}
+
+.neon-text {
+  color: var(--racing-lime);
+  text-shadow: 
+    0 0 10px var(--glow-lime),
+    0 0 20px var(--glow-lime),
+    0 0 40px var(--glow-lime);
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px var(--glow-lime),
+      0 0 20px var(--glow-lime),
+      0 0 40px var(--glow-lime);
+  }
+  50% {
+    text-shadow: 
+      0 0 5px var(--glow-lime),
+      0 0 10px var(--glow-lime),
+      0 0 20px var(--glow-lime);
+  }
+}
+
+/* ========================================
+   RACING BUTTONS
+======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 3.5rem;
+  font-size: 1.3rem;
+  font-weight: 900;
+  border: none;
+  background: var(--racing-lime);
+  color: var(--bg-primary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--motion-fast) ease;
+  font-family: 'Bebas Neue', sans-serif;
+  box-shadow: 
+    0 4px 0 #7ACC00,
+    0 0 30px var(--glow-lime);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left var(--motion-slow) ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 8px 0 #7ACC00,
+    0 0 60px var(--glow-lime),
+    0 0 100px var(--glow-lime);
+  filter: brightness(1.2);
+}
+
+.btn:active {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 2px 0 #7ACC00,
+    0 0 40px var(--glow-lime);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--racing-lime);
+  border: 3px solid var(--racing-lime);
+  box-shadow: 
+    inset 0 0 20px rgba(167, 255, 0, 0.1),
+    0 0 20px var(--glow-lime);
+  padding: 1.4rem 3.5rem;
+}
+
+.btn-secondary:hover {
+  background: var(--racing-lime);
+  color: var(--bg-primary);
+  box-shadow: 
+    0 0 60px var(--glow-lime),
+    inset 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 2px solid var(--text-muted);
+  box-shadow: none;
+  padding: 1.4rem 3.5rem;
+}
+
+.btn-outline:hover {
+  border-color: var(--racing-lime);
+  color: var(--racing-lime);
+  box-shadow: 0 0 30px var(--glow-lime);
+}
+
+/* ========================================
+   RACING CARDS
+======================================== */
+.card {
+  background: var(--bg-card);
+  border: 2px solid transparent;
+  padding: var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--motion-normal) ease;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--racing-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-normal) ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, var(--racing-lime), var(--racing-yellow));
+  opacity: 0;
+  transition: opacity var(--motion-normal) ease;
+  z-index: -1;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 
+    0 0 40px var(--glow-lime),
+    0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* ========================================
+   RACING LAYOUT
+======================================== */
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-xxl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-skewed {
+  transform: skewY(var(--stripe-angle));
+  padding: calc(var(--spacing-xxl) + 3rem) 0;
+  margin: var(--spacing-xl) 0;
+}
+
+.section-skewed > * {
+  transform: skewY(calc(var(--stripe-angle) * -1));
+}
+
+/* Racing Grid */
+.racing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* ========================================
+   RACING HERO SECTION
+======================================== */
+.hero-racing {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.hero-racing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(135deg, transparent 30%, rgba(167, 255, 0, 0.05) 70%),
+    radial-gradient(circle at 20% 50%, rgba(167, 255, 0, 0.1) 0%, transparent 50%);
+  animation: heroGlow 8s ease-in-out infinite;
+}
+
+@keyframes heroGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 1400px;
+  padding: var(--spacing-xl);
+}
+
+.hero-title {
+  margin-bottom: var(--spacing-sm);
+  animation: slideInDown 0.8s ease-out;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  animation: slideInUp 0.8s ease-out 0.2s backwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeIn 0.8s ease-out 0.4s backwards;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ========================================
+   RACING LINES & STRIPES
+======================================== */
+.racing-stripe {
+  position: relative;
+  padding-left: var(--spacing-md);
+}
+
+.racing-stripe::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--racing-lime);
+  box-shadow: 0 0 10px var(--glow-lime);
+}
+
+/* Animated Racing Line */
+.racing-line {
+  height: 2px;
+  background: var(--racing-lime);
+  position: relative;
+  overflow: hidden;
+  margin: var(--spacing-md) 0;
+}
+
+.racing-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--racing-white), transparent);
+  animation: racingLineSweep 2s linear infinite;
+}
+
+@keyframes racingLineSweep {
+  to { left: 100%; }
+}
+
+/* ========================================
+   PERFORMANCE EFFECTS
+======================================== */
+/* Speed Lines */
+.speed-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.speed-line {
+  position: absolute;
+  left: -10%;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--racing-lime), transparent);
+  animation: speedLine 1.5s linear infinite;
+  opacity: 0.3;
+}
+
+.speed-line:nth-child(1) { top: 20%; animation-delay: 0s; }
+.speed-line:nth-child(2) { top: 40%; animation-delay: 0.3s; }
+.speed-line:nth-child(3) { top: 60%; animation-delay: 0.6s; }
+.speed-line:nth-child(4) { top: 80%; animation-delay: 0.9s; }
+
+@keyframes speedLine {
+  to {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   HOVER GLOW EFFECTS
+======================================== */
+.glow-hover {
+  transition: all var(--motion-normal) ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 30px var(--glow-lime);
+  border-color: var(--racing-lime);
+}
+
+/* ========================================
+   RESPONSIVE RACING DESIGN
+======================================== */
+@media (max-width: 768px) {
+  h1 { font-size: clamp(3rem, 10vw, 5rem); }
+  h2 { font-size: clamp(2rem, 8vw, 3.5rem); }
+  
+  .btn {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+  }
+  
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .section {
+    padding: var(--spacing-xl) 0;
+  }
+}
+
+/* ========================================
+   SCROLLBAR RACING STYLE
+======================================== */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--racing-lime);
+  box-shadow: inset 0 0 10px var(--glow-lime);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--racing-yellow);
+  box-shadow: 0 0 20px var(--glow-yellow);
+}
+
+/* ========================================
+   UTILITY CLASSES
+======================================== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+
+.fade-in {
+  animation: fadeIn 0.6s ease;
+}
+
+.slide-in {
+  animation: slideInUp 0.6s ease;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+*:focus-visible {
+  outline: 3px solid var(--racing-lime);
+  outline-offset: 3px;
+  box-shadow: 0 0 20px var(--glow-lime);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
